@@ -1,0 +1,26 @@
+name: swbq
+description: SWBQ - Secure With Brother_Qonteh - Ultimate encrypted chat experience
+
+version: 1.0.0+1
+
+environment:
+  sdk: '>=3.0.0 <4.0.0'
+  flutter: ">=3.0.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  cupertino_icons: ^1.0.2
+  crypto: ^3.0.3
+  cryptography: ^2.5.0
+  encrypt: ^5.0.1
+  pointycastle: ^3.7.3
+  convert: ^3.1.1
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^2.0.0
+
+flutter:
+  uses-material-design: true

@@ -1,0 +1,89 @@
+name: Create SWBQ Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+jobs:
+  create-release:
+    runs-on: ubuntu-latest
+    
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v3
+      
+    - name: Create Release
+      id: create_release
+      uses: actions/create-release@v1
+      env:
+        GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      with:
+        tag_name: ${{ github.ref }}
+        release_name: SWBQ ${{ github.ref }} - Secure Chat
+        body: |
+          🔥 SWBQ - Secure Chat by Brother_Qonteh 🔥
+          
+          ## 📱 What's New in this Release:
+          - 🔐 Enhanced XOR encryption
+          - 🌍 Worldwide access via quantisbroker.com
+          - ⚡ Improved real-time messaging
+          - 🛡️ Security enhancements
+          - 📱 Better Android compatibility
+          
+          ## 🚀 Download:
+          - **Android APK**: Download the `.apk` file below
+          - **Python Server**: Download the server script
+          - **Deployment Scripts**: Get the hosting files
+          
+          ## 🌐 Connection Details:
+          - **Domain**: quantisbroker.com
+          - **Port**: 12345
+          - **Key**: `QnJvdGhlcl9Rb250ZWhfU2VjcmV0X0tleV8yMDI1`
+          
+          ## 📋 Installation:
+          1. Download the APK
+          2. Enable "Unknown Sources" in Android
+          3. Install the APK
+          4. Connect using details above
+          5. Start secure chatting! 🔥
+          
+          ---
+          
+          **Developed by Brother_Qonteh** | Powered by Bluehost VPS
+        draft: false
+        prerelease: false
+        
+    - name: Upload APK Asset
+      if: always()
+      uses: actions/upload-release-asset@v1
+      env:
+        GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      with:
+        upload_url: ${{ steps.create_release.outputs.upload_url }}
+        asset_path: ./app/build/outputs/flutter-apk/app-release.apk
+        asset_name: swbq.apk
+        asset_content_type: application/vnd.android.package-archive
+        
+    - name: Upload Server Script
+      if: always()
+      uses: actions/upload-release-asset@v1
+      env:
+        GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      with:
+        upload_url: ${{ steps.create_release.outputs.upload_url }}
+        asset_path: ./quantisbroker_bluehost_server.py
+        asset_name: quantisbroker_server.py
+        asset_content_type: text/plain
+        
+    - name: Upload Deployment Script
+      if: always()
+      uses: actions/upload-release-asset@v1
+      env:
+        GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      with:
+        upload_url: ${{ steps.create_release.outputs.upload_url }}
+        asset_path: ./bluehost_deploy.sh
+        asset_name: bluehost_deploy.sh
+        asset_content_type: text/plain

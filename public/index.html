@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SWBQ - Secure Chat by Brother_Qonteh</title>
+    <link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAACXBIWXMAAA7EAAAOxAGVKw4bAAAA2ElEQVRYhe2W0Q2CMBCFXwIJJI7ABk4AE+AG7gBOwASOwAaOABPABmwAG8AGsAFsAL+XNE1p4VAT/8SXNLm+d+8uuQbAP/3TUsqWUsoqpbRCCA+l1I5SyrVt+wfnnJVSWozxKoQ4hRBC13X9VymQUrZd1z1DCOdpmj7GGBtKqRNjjJRS27btKwDn3HqMcUtEayJaEVHNObflnLNCiM1CCBeG4SOEAK31CQBJRB8AwBjjW2vtCSA/gv8PjDG2ZGEtpWyttS8AIKKzlHKdQvimby2EWBFRTUQNEa0Zp58AeQDxBetMSj8AAAAASUVORK5CYII=">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 50%, #1a1a1a 100%);
+            color: #fff;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .hero {
+            text-align: center;
+            padding: 60px 0;
+            background: linear-gradient(45deg, #ff6600, #ff8533);
+            margin: -20px -20px 40px -20px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="2" fill="rgba(255,255,255,0.1)"/></svg>') repeat;
+            animation: float 20s infinite linear;
+        }
+        
+        @keyframes float {
+            0% { transform: translateY(0px) translateX(0px); }
+            50% { transform: translateY(-20px) translateX(-10px); }
+            100% { transform: translateY(0px) translateX(0px); }
+        }
+        
+        .logo {
+            font-size: 4em;
+            margin-bottom: 20px;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.5);
+            position: relative;
+            z-index: 2;
+        }
+        
+        .tagline {
+            font-size: 1.5em;
+            margin-bottom: 30px;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .download-section {
+            background: rgba(51,51,51,0.9);
+            padding: 40px;
+            border-radius: 20px;
+            margin: 40px 0;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            border: 2px solid #ff6600;
+        }
+        
+        .download-btn {
+            display: inline-block;
+            padding: 20px 40px;
+            background: linear-gradient(45deg, #ff6600, #ff8533);
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-size: 1.3em;
+            font-weight: bold;
+            margin: 15px;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(255,102,0,0.4);
+            border: 2px solid transparent;
+        }
+        
+        .download-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(255,102,0,0.6);
+            border-color: #fff;
+        }
+        
+        .download-btn.server {
+            background: linear-gradient(45deg, #28a745, #34ce57);
+            box-shadow: 0 5px 15px rgba(40,167,69,0.4);
+        }
+        
+        .download-btn.server:hover {
+            box-shadow: 0 10px 25px rgba(40,167,69,0.6);
+        }
+        
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin: 40px 0;
+        }
+        
+        .feature {
+            background: rgba(51,51,51,0.8);
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            transition: transform 0.3s ease;
+            border: 1px solid #444;
+        }
+        
+        .feature:hover {
+            transform: translateY(-10px);
+            border-color: #ff6600;
+        }
+        
+        .feature-icon {
+            font-size: 3em;
+            margin-bottom: 15px;
+            display: block;
+        }
+        
+        .connection-info {
+            background: rgba(255,102,0,0.1);
+            padding: 30px;
+            border-radius: 15px;
+            margin: 40px 0;
+            border: 2px solid #ff6600;
+        }
+        
+        .connection-details {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .detail {
+            background: rgba(0,0,0,0.3);
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+        }
+        
+        .detail-label {
+            color: #ff6600;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+        
+        .detail-value {
+            font-family: 'Courier New', monospace;
+            background: rgba(0,0,0,0.5);
+            padding: 10px;
+            border-radius: 5px;
+            margin-top: 10px;
+            word-break: break-all;
+        }
+        
+        .instructions {
+            background: rgba(40,167,69,0.1);
+            padding: 30px;
+            border-radius: 15px;
+            margin: 40px 0;
+            border: 2px solid #28a745;
+        }
+        
+        .step {
+            margin: 15px 0;
+            padding: 15px;
+            background: rgba(0,0,0,0.3);
+            border-radius: 10px;
+            border-left: 4px solid #28a745;
+        }
+        
+        .footer {
+            text-align: center;
+            padding: 40px 0;
+            margin-top: 60px;
+            border-top: 1px solid #444;
+            color: #888;
+        }
+        
+        .version-info {
+            background: rgba(0,123,255,0.1);
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            border: 1px solid #007bff;
+        }
+        
+        @media (max-width: 768px) {
+            .logo { font-size: 2.5em; }
+            .tagline { font-size: 1.2em; }
+            .download-btn { padding: 15px 30px; font-size: 1.1em; }
+            .container { padding: 10px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="hero">
+            <div class="logo">🔥 SWBQ 🔥</div>
+            <div class="tagline">Secure Chat by Brother_Qonteh</div>
+            <p>The world's most secure messaging platform</p>
+        </div>
+
+        <div class="download-section">
+            <h2 style="text-align: center; margin-bottom: 30px;">📱 Download SWBQ</h2>
+            <div style="text-align: center;">
+                <a href="swbq.apk" class="download-btn" download="swbq.apk">
+                    📱 Download Android APK
+                </a>
+                <a href="quantisbroker_server.py" class="download-btn server" download="quantisbroker_server.py">
+                    🖥️ Download Server
+                </a>
+            </div>
+            
+            <div class="version-info">
+                <h3>📋 Version Information</h3>
+                <p><strong>Version:</strong> 1.0.0</p>
+                <p><strong>Size:</strong> ~15MB</p>
+                <p><strong>Compatible:</strong> Android 5.0+</p>
+                <p><strong>Updated:</strong> August 2025</p>
+            </div>
+        </div>
+
+        <div class="features">
+            <div class="feature">
+                <span class="feature-icon">🔐</span>
+                <h3>Military-Grade Encryption</h3>
+                <p>XOR encryption ensures your messages stay private</p>
+            </div>
+            <div class="feature">
+                <span class="feature-icon">🌍</span>
+                <h3>Worldwide Access</h3>
+                <p>Connect from anywhere using quantisbroker.com</p>
+            </div>
+            <div class="feature">
+                <span class="feature-icon">⚡</span>
+                <h3>Real-Time Messaging</h3>
+                <p>Instant message delivery with socket technology</p>
+            </div>
+            <div class="feature">
+                <span class="feature-icon">📱</span>
+                <h3>Cross-Platform</h3>
+                <p>Works on Android, Windows, and any device</p>
+            </div>
+        </div>
+
+        <div class="connection-info">
+            <h2 style="text-align: center; margin-bottom: 20px;">🌐 Connection Details</h2>
+            <div class="connection-details">
+                <div class="detail">
+                    <div class="detail-label">Server Domain</div>
+                    <div class="detail-value">quantisbroker.com</div>
+                </div>
+                <div class="detail">
+                    <div class="detail-label">Port</div>
+                    <div class="detail-value">12345</div>
+                </div>
+                <div class="detail">
+                    <div class="detail-label">Encryption Key</div>
+                    <div class="detail-value">QnJvdGhlcl9Rb250ZWhfU2VjcmV0X0tleV8yMDI1</div>
+                </div>
+                <div class="detail">
+                    <div class="detail-label">Hosting</div>
+                    <div class="detail-value">Bluehost VPS</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="instructions">
+            <h2 style="text-align: center; margin-bottom: 20px;">🚀 How to Get Started</h2>
+            <div class="step">
+                <strong>Step 1:</strong> Download the SWBQ APK above and install it on your Android device
+            </div>
+            <div class="step">
+                <strong>Step 2:</strong> Open the app and choose "Connect to Server"
+            </div>
+            <div class="step">
+                <strong>Step 3:</strong> Enter domain: <code>quantisbroker.com</code>
+            </div>
+            <div class="step">
+                <strong>Step 4:</strong> Use port: <code>12345</code>
+            </div>
+            <div class="step">
+                <strong>Step 5:</strong> Paste the encryption key from above
+            </div>
+            <div class="step">
+                <strong>Step 6:</strong> Start chatting securely with anyone worldwide! 🌍
+            </div>
+        </div>
+
+        <div class="connection-info">
+            <h2 style="text-align: center; margin-bottom: 20px;">🖥️ Host Your Own Server</h2>
+            <p style="text-align: center; margin-bottom: 20px;">
+                Want to run your own SWBQ server? Download the Python server file and follow the deployment guide!
+            </p>
+            <div style="text-align: center;">
+                <a href="bluehost_deploy.sh" class="download-btn server" download="bluehost_deploy.sh">
+                    📜 Download Deployment Script
+                </a>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>🔥 Developed by <strong>Brother_Qonteh</strong> 🔥</p>
+            <p>Secure • Fast • Reliable • Free</p>
+            <p style="margin-top: 20px; font-size: 0.9em;">
+                © 2025 SWBQ - Secure With Brother_Qonteh. All rights reserved.
+            </p>
+        </div>
+    </div>
+
+    <script>
+        // Add some interactive effects
+        document.addEventListener('DOMContentLoaded', function() {
+            // Animate download buttons
+            const buttons = document.querySelectorAll('.download-btn');
+            buttons.forEach(button => {
+                button.addEventListener('click', function() {
+                    this.style.transform = 'scale(0.95)';
+                    setTimeout(() => {
+                        this.style.transform = 'scale(1)';
+                    }, 150);
+                });
+            });
+
+            // Add floating animation to features
+            const features = document.querySelectorAll('.feature');
+            features.forEach((feature, index) => {
+                feature.style.animationDelay = `${index * 0.2}s`;
+            });
+        });
+
+        // Track downloads (optional)
+        function trackDownload(filename) {
+            console.log(`Downloaded: ${filename}`);
+            // You can add analytics here
+        }
+    </script>
+</body>
+</html>
